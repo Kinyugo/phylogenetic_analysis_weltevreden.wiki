@@ -34,7 +34,7 @@ echo \$(bwa 2>&1) | sed 's/^.*Version: //; s/Contact:.*\$//' > ${software}.versi
 ### Quality and adapter training
 ```bash
 [ ! -f  ${prefix}.fastq.gz ] && ln -s $reads ${prefix}.fastq.gz
-        fastp \\
+fastp \\
             --in1 ${prefix}.fastq.gz \\
             --out1 ${prefix}.trim.fastq.gz \\
             --thread $task.cpus \\
@@ -43,7 +43,7 @@ echo \$(bwa 2>&1) | sed 's/^.*Version: //; s/Contact:.*\$//' > ${software}.versi
             $fail_fastq \\
             $options.args \\
             2> ${prefix}.fastp.log
-        echo \$(fastp --version 2>&1) | sed -e "s/fastp //g" > ${software}.version.txt
+echo \$(fastp --version 2>&1) | sed -e "s/fastp //g" > ${software}.version.txt
 ```
 
 ### Estimating the genome size
