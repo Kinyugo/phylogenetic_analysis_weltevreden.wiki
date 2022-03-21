@@ -21,3 +21,10 @@ The pipeline is composed of the following steps:
 7. Remove recombination ([`Gubbins`](https://sanger-pathogens.github.io/gubbins/))
 8. Extract variant sites from alignment ([`SNP-sites`](https://github.com/sanger-pathogens/snp-sites))
 9. Construct phylogenetic tree ([`RAxML-NG`](https://github.com/amkozlov/raxml-ng))
+
+## Pipeline Discussion
+```bash
+mkdir index
+bwa index $options.args -p index/${fasta.baseName} $fasta 
+echo \$(bwa 2>&1) | sed 's/^.*Version: //; s/Contact:.*\$//' > ${software}.version.txt
+```
