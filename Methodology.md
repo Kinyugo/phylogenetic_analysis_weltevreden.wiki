@@ -23,8 +23,14 @@ The pipeline is composed of the following steps:
 9. Construct phylogenetic tree ([`RAxML-NG`](https://github.com/amkozlov/raxml-ng))
 
 ## Pipeline Discussion
+
+### Indexing the Reference genome
 ```bash
 mkdir index
 bwa index $options.args -p index/${fasta.baseName} $fasta 
 echo \$(bwa 2>&1) | sed 's/^.*Version: //; s/Contact:.*\$//' > ${software}.version.txt
+```
+
+### Quality and adapter training
+```
 ```
